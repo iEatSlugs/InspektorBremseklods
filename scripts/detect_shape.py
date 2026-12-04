@@ -24,7 +24,7 @@ def find_centrum(kontur):
 def find_klodser(img):
     bw = srt_hvid(img)
     konturer, _ = cv.findContours(bw, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE,
-                                  offset=(x_start, y_start))
+    offset=(x_start, y_start))
 
     klodser = []
     for kontur in konturer:

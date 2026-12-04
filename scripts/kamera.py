@@ -1,11 +1,14 @@
 import depthai as dai
 
 
-def tag_billede():
-    with dai.Pipeline() as pipeline:
-        cam = pipeline.create(dai.node.Camera).build()
-        V = cam.requestOutput((1280, 720)).createOutputQueue()
-        pipeline.start()
-        for _ in range(120):
-            img = V.get().getCvFrame()
-    return img
+def start_kamera():
+    # starter OAK-D kameraet i 1280x720
+    pipeline = dai.Pipeline()
+    cam = pipeline.create(dai.node.Camera).build()
+    q = cam.requestOutput((1280, 720)).createOutputQueue(maxSize=1, blocking=False)
+    pipeline.start()
+    return pipeline, q
+
+
+def tag_billede(q):
+    return q.get().getCvFrame()
