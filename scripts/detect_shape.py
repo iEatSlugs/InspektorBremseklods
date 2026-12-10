@@ -2,7 +2,7 @@ import cv2 as cv
 import numpy as np 
 from roi import klip_roi,  y_start, x_start, linjer_roi
 
-areal = 10000
+areal = 30000
 grænse = 170
 
 

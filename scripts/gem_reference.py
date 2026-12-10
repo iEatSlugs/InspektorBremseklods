@@ -14,13 +14,17 @@ while True:
     cv.imshow("Reference", img)
     tast = cv.waitKey(1)
 
-    # enter gemmer, men kun hvis der er én klods og den har et hul
-    if tast == 13 and len(klodser) == 1 and klodser[0][3] is not None:
+    # enter gemmer a or b
+    if tast == ord("a") or tast == ord("b") and len(klodser) == 1 and klodser[0][3] is not None:
+      if tast == ord("a"):
         kontur, x, y, hul = klodser[0]
-        np.save("ref_countur.npy", kontur)
-        np.save("ref_deriction.npy", find_deriction(x, y, hul))
+        np.save("ref_countur_a.npy", kontur)
+        np.save("ref_deriction_a.npy", find_deriction(x, y, hul))
+      if tast == ord("b"):
+        kontur, x, y, hul = klodser[0]
+        np.save("ref_countur_b.npy", kontur)
+        np.save("ref_deriction_b.npy", find_deriction(x, y, hul))
         break
-
     if tast == ord("o"):
         break
 

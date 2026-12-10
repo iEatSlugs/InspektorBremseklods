@@ -1,4 +1,5 @@
 import socket
+from weakref import ref
 import cv2 as cv
 import numpy as np
 from kamera import start_kamera, tag_billede
@@ -7,8 +8,10 @@ from tjek import tjek_klods
 from robotdata import pixel_til_robot, find_drejning
 from tegn import tegn
 
-ref_countur = np.load("ref_countur.npy")
-ref_deriction = np.load("ref_deriction.npy")
+ref_countur_a = np.load("ref_countur_a.npy")
+ref_deriction_a = np.load("ref_deriction_a.npy")
+ref_deriction_b = np.load("ref_deriction_b.npy")
+ref_countur_b = np.load("ref_countur_b.npy")
 M = np.load("kalibrering.npy")
 
 # pc'en er server og venter på robotten på port 30000
@@ -37,13 +40,17 @@ while True:
 
         # 2 = på vej, 1 = ok i zonen, 3 = fejl i zonen
         if x > zone_X:
-            status = 2
-        elif tjek_klods(kontur, hul, ref_countur):
             status = 1
+        elif tjek_klods(kontur, hul, ref_countur_a):
+            status = 2
             rx, ry = pixel_til_robot(M, x, y)
-            drejning = find_drejning(find_deriction(x, y, hul), ref_deriction)
-        else:
+            drejning = find_drejning(find_deriction(x, y, hul), ref_deriction_a)
+        elif tjek_klods(kontur, hul, ref_countur_b):
             status = 3
+            rx, ry = pixel_til_robot(M, x, y)
+            drejning = find_drejning(find_deriction(x, y, hul), ref_deriction_b)
+        else:
+            status = 4
 
     # sender(status,x,y,drejning) så roboten kan læse det med socket_read_ascii_float
     forbindelse.sendall(f"({status},{rx:.1f},{ry:.1f},{drejning:.1f})\n".encode())
