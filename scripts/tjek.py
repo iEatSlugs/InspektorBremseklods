@@ -1,15 +1,15 @@
 import cv2 as cv
 import numpy as np
 
-max_forskel = 0.04
+max_forskel = 0.05
 min_forhold = 0.96
-max_forhold = 1.04
+max_forhold = 1.05
 
 def brun_andel(img, kontur):
     maske = np.zeros(img.shape[:2], np.uint8)
     cv.drawContours(maske, [kontur], -1, 255, -1)
     hsv = cv.cvtColor(img, cv.COLOR_BGR2HSV)
-    brun = cv.inRange(hsv, (5, 60, 50), (30, 255, 255))
+    brun = cv.inRange(hsv, (5, 30, 50), (30, 255, 255))
     brun = cv.bitwise_and(brun, maske)
     return cv.countNonZero(brun) / cv.countNonZero(maske)
 
