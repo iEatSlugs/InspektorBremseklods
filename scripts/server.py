@@ -4,7 +4,7 @@ import cv2 as cv
 import numpy as np
 from kamera import start_kamera, tag_billede
 from find_klods import find_klodser, find_deriction, zone_X
-from tjek import tjek_klods, brun_andel
+from tjek import tjek_klods, brun_andel, mangler
 from robotdata import pixel_til_robot, find_drejning
 from tegn import tegn
 
@@ -40,7 +40,10 @@ while True:
         print("A:", round(cv.matchShapes(kontur, ref_countur_a, cv.CONTOURS_MATCH_I3, 0), 3),
               "B:", round(cv.matchShapes(kontur, ref_countur_b, cv.CONTOURS_MATCH_I3, 0), 3),
               "brun:", round(brun_andel(img, kontur), 3))
-        # 2 = på vej, 1 = ok i zonen, 3 = fejl i zonen
+        if hul is not None:
+               print("mangler A:", mangler(img, kontur, ref_countur_a, find_drejning(find_deriction(x, y, hul), ref_deriction_a)),
+                  "mangler B:", mangler(img, kontur, ref_countur_b, find_drejning(find_deriction(x, y, hul), ref_deriction_b)))
+        # 1 = på vej, 2 = ok i zonen, 3 = fejl i zonen
         if x > zone_X:
             status = 1
         elif tjek_klods(kontur, hul, ref_countur_a) and brun_andel(img, kontur) < 0.05:

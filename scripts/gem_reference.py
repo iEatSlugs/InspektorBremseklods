@@ -16,6 +16,7 @@ while True:
 
     # enter gemmer a or b
     if tast == ord("a") or tast == ord("b") and len(klodser) == 1 and klodser[0][3] is not None:
+      
       if tast == ord("a"):
         kontur, x, y, hul = klodser[0]
         np.save("ref_countur_a.npy", kontur)
