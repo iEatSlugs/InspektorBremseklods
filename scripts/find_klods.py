@@ -51,7 +51,7 @@ def find_klodser(img):
     return klodser
 
 
-def find_deriction(x, y, hul):
+def find_direction(x, y, hul):
     # vinklen fra midten af klodsen hen til hullet i grader
     hx, hy = hul
     return math.degrees(math.atan2(hy - y, hx - x))

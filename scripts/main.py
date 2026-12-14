@@ -9,8 +9,8 @@ from robotdata import pixel_til_robot, find_drejning
 from tegn import tegn
 
 ref_countur_a = np.load("ref_countur_a.npy")
-ref_deriction_a = np.load("ref_deriction_a.npy")
-ref_deriction_b = np.load("ref_deriction_b.npy")
+ref_deriction_a = np.load("ref_direction_a.npy")
+ref_deriction_b = np.load("ref_direction_b.npy")
 ref_countur_b = np.load("ref_countur_b.npy")
 M = np.load("kalibrering.npy")
 

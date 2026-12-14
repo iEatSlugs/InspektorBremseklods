@@ -1,7 +1,7 @@
 import cv2 as cv
 import numpy as np
 from camera import start_kamera, tag_billede
-from find_klods import find_klodser, find_deriction
+from find_klods import find_klodser, find_direction
 from tegn import tegn
 
 # læg en god klods der hvor båndet stopper den og tryk enter
@@ -19,11 +19,11 @@ while True:
       if tast == ord("a"):
         kontur, x, y, hul = klodser[0]
         np.save("ref_countur_a.npy", kontur)
-        np.save("ref_deriction_a.npy", find_deriction(x, y, hul))
+        np.save("ref_direction_a.npy", find_direction(x, y, hul))
       if tast == ord("b"):
         kontur, x, y, hul = klodser[0]
         np.save("ref_countur_b.npy", kontur)
-        np.save("ref_deriction_b.npy", find_deriction(x, y, hul))
+        np.save("ref_direction_b.npy", find_direction(x, y, hul))
         break
     if tast == ord("o"):
         break
