@@ -1,13 +1,14 @@
 import cv2 as cv
 
 BILLEDE = r"C:\Users\PC User\Pictures\testbilleder\billede_31.jpg"
-MOENSTER = (9, 6)
+MØNSTER = (9, 6)
 VALGTE = [0, 4, 8, 45, 49, 53]
-kamera = cv.VideoCapture(0)
+
+
 img = cv.imread(BILLEDE)
 gray = cv.cvtColor(img, cv.COLOR_BGR2GRAY)
 
-fundet, hjoerner = cv.findChessboardCorners(gray, MOENSTER)
+fundet, hjoerner = cv.findChessboardCorners(gray, MØNSTER)
 
 if fundet:
     kriterier = (cv.TERM_CRITERIA_EPS + cv.TERM_CRITERIA_MAX_ITER, 30, 0.001)
