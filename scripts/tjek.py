@@ -7,7 +7,7 @@ max_forhold = 1.05
 
 max_mangler = 30
 
-def mangler(img, kontur, ref_kontur, drejning):
+def formafvigelse(img, kontur, ref_kontur, drejning):
     # flyt og drej referencen så den ligger oven på klodsen
     M = cv.moments(kontur)
     R = cv.moments(ref_kontur)
@@ -28,7 +28,7 @@ def mangler(img, kontur, ref_kontur, drejning):
     forskel = cv.erode(forskel, np.ones((5, 5), np.uint8))
     return cv.countNonZero(forskel)
 
-def brun_andel(img, kontur):
+def farve_tjek(img, kontur):
    maske = np.zeros(img.shape[:2], np.uint8)
    cv.drawContours(maske, [kontur], -1, 255, -1)
    hsv = cv.cvtColor(img, cv.COLOR_BGR2HSV)

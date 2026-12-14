@@ -6,7 +6,7 @@ from roi import klip_roi, x_start, y_start
 #grænse = 170
 min_areal = 10000
 max_areal = 40000
-min_hul = 20
+min_hul = 50
 max_hul = 1500
 
 # klodsen skal være til venstre for den her linje før robotten tager den
