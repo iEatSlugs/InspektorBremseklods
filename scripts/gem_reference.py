@@ -1,6 +1,6 @@
 import cv2 as cv
 import numpy as np
-from kamera import start_kamera, tag_billede
+from camera import start_kamera, tag_billede
 from find_klods import find_klodser, find_deriction
 from tegn import tegn
 
