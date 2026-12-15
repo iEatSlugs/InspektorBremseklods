@@ -4,8 +4,8 @@ from camera import start_kamera, tag_billede
 from find_klods import find_klodser, find_direction
 from tegn import tegn
 
-# læg en god klods der hvor båndet stopper den og tryk enter
 
+#proces ved at tage reference billeder af klodserne, som gemmes i .npy filer
 pipeline, q = start_kamera()
 while True:
     img = tag_billede(q)
@@ -14,7 +14,7 @@ while True:
     cv.imshow("Reference", img)
     tast = cv.waitKey(1)
 
-    # enter gemmer a or b
+    # enter gemmer a or b, (hvis der en klods og hul)
     if tast == ord("a") or tast == ord("b") and len(klodser) == 1 and klodser[0][3] is not None:
       
       if tast == ord("a"):

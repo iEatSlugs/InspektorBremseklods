@@ -7,13 +7,14 @@ from tjek import tjek_klods, farve_tjek, formafvigelse, max_formafvigelse
 from robotdata import pixel_til_robot, find_drejning
 from tegn import tegn
 
+#relevante filer til at finde klodserne og tjekke dem mod referencerne
 ref_countur_a = np.load("ref_countur_a.npy")
 ref_direction_a = np.load("ref_direction_a.npy")
 ref_direction_b = np.load("ref_direction_b.npy")
 ref_countur_b = np.load("ref_countur_b.npy")
 M = np.load("kalibrering.npy")
 
-# pc'en er server og venter på robotten på port 30000
+# PCen er server og venter på robotten på port 30000
 server = socket.socket()
 server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 server.bind(("192.168.137.2", 30000))
@@ -42,7 +43,7 @@ while True:
         if hul is not None:
                print("formafvigelse A:", formafvigelse(img, kontur, ref_countur_a, find_drejning(find_direction(x, y, hul), ref_direction_a)),
                   "formafvigelse B:", formafvigelse(img, kontur, ref_countur_b, find_drejning(find_direction(x, y, hul), ref_direction_b)))
-        # 1 = på vej, 2 = ok i zonen, 3 = fejl i zonen
+        # definationerne af statemachine og relevante tjek: 1 = på vej, 2 = ok i zonen, 3 = fejl i zonen
         if x > zone_X:
             status = 1
         elif tjek_klods(kontur, hul, ref_countur_a) and farve_tjek(img, kontur) < 0.05 and formafvigelse(img, kontur, ref_countur_a, find_drejning(find_direction(x, y, hul), ref_direction_a)) < max_formafvigelse:

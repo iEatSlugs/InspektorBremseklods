@@ -9,12 +9,12 @@ max_areal = 40000
 min_hul = 50
 max_hul = 1500
 
-# klodsen skal være til venstre for den her linje før robotten tager den
+# klodsen skal være til venstre for den blå linje, defineret i X pxixelkooardinater
 zone_X = 300
 
 
 
-
+#finder klodsen i sort og hvidt billede:
 def find_klodser(img):
     roi = klip_roi(img)
     gray = cv.cvtColor(roi, cv.COLOR_BGR2GRAY)
@@ -26,6 +26,7 @@ def find_klodser(img):
     store = []
     huller = []
 
+#finder kontur til liste
     for kontur in konturer:
         areal = cv.contourArea(kontur)
         if areal > 10:
@@ -45,7 +46,7 @@ def find_klodser(img):
             if cv.pointPolygonTest(kontur, (hx, hy), False) > 0:
                 hul = (hx, hy)
                 antal_huller = antal_huller + 1
-        # en god klods har kun ét hul
+        # en godkendt klods har kun et hul
         if antal_huller > 1:
             hul = None
         klodser.append((kontur, x, y, hul))

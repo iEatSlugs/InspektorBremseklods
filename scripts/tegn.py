@@ -2,7 +2,7 @@ import cv2 as cv
 from roi import tegn_roi
 from find_klods import zone_X
 
-
+# linjer til illustarationer af ROI, kontur og midtpunkt, samt linje for zone_X
 def tegn(img, klodser):
     tegn_roi(img)
     cv.line(img, (zone_X, 0), (zone_X, 720), (255, 0, 0), 2)

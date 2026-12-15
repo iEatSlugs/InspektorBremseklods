@@ -1,10 +1,10 @@
 import cv2 as cv
 import numpy as np
 
+# forskel og forhold mellem klods og reference skal være indenfor disse grænser for at klodsen er godkendt
 max_forskel = 0.08
 min_forhold = 0.96
 max_forhold = 1.05
-
 max_formafvigelse = 30
 
 def formafvigelse(img, kontur, ref_kontur, drejning):
@@ -28,6 +28,7 @@ def formafvigelse(img, kontur, ref_kontur, drejning):
     forskel = cv.erode(forskel, np.ones((5, 5), np.uint8))
     return cv.countNonZero(forskel)
 
+#opretter en maske som beregner mætningen af farven i klodsen
 def farve_tjek(img, kontur):
    maske = np.zeros(img.shape[:2], np.uint8)
    cv.drawContours(maske, [kontur], -1, 255, -1)
@@ -36,6 +37,7 @@ def farve_tjek(img, kontur):
    brun = cv.bitwise_and(brun, maske)
    return cv.countNonZero(brun) / cv.countNonZero(maske)
 
+# tjek klods skal definerer hvad vi kigger på
 def tjek_klods(kontur, hul, ref_kontur):
     if hul is None:
         return False

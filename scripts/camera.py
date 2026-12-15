@@ -8,7 +8,5 @@ def start_kamera():
     q = cam.requestOutput((1280, 720)).createOutputQueue(maxSize=1, blocking=False)
     pipeline.start()
     return pipeline, q
-
-
 def tag_billede(q):
     return q.get().getCvFrame()
