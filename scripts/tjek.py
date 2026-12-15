@@ -5,7 +5,7 @@ max_forskel = 0.05
 min_forhold = 0.96
 max_forhold = 1.05
 
-max_mangler = 30
+max_formafvigelse = 30
 
 def formafvigelse(img, kontur, ref_kontur, drejning):
     # flyt og drej referencen så den ligger oven på klodsen

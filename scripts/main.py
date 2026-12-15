@@ -3,7 +3,7 @@ import cv2 as cv
 import numpy as np
 from camera import start_kamera, tag_billede
 from find_klods import find_klodser, find_deriction, zone_X
-from tjek import tjek_klods, farve_tjek, formafvigelse
+from tjek import tjek_klods, farve_tjek, formafvigelse, max_formafvigelse
 from robotdata import pixel_til_robot, find_drejning
 from tegn import tegn
 
@@ -45,11 +45,11 @@ while True:
         # 1 = på vej, 2 = ok i zonen, 3 = fejl i zonen
         if x > zone_X:
             status = 1
-        elif tjek_klods(kontur, hul, ref_countur_a) and farve_tjek(img, kontur) < 0.05:
+        elif tjek_klods(kontur, hul, ref_countur_a) and farve_tjek(img, kontur) < 0.05 and formafvigelse(img, kontur, ref_countur_a, find_drejning(find_deriction(x, y, hul), ref_deriction_a)) < max_formafvigelse:
             status = 2
             rx, ry = pixel_til_robot(M, x, y)
             drejning = find_drejning(find_deriction(x, y, hul), ref_deriction_a)
-        elif tjek_klods(kontur, hul, ref_countur_b) and farve_tjek(img, kontur) < 0.05:
+        elif tjek_klods(kontur, hul, ref_countur_b) and farve_tjek(img, kontur) < 0.05 and formafvigelse(img, kontur, ref_countur_b, find_drejning(find_deriction(x, y, hul), ref_deriction_b)) < max_formafvigelse:
             status = 3
             rx, ry = pixel_til_robot(M, x, y)
             drejning = find_drejning(find_deriction(x, y, hul), ref_deriction_b)
