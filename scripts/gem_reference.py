@@ -6,9 +6,9 @@ from tegn import tegn
 
 # læg en god klods der hvor båndet stopper den og tryk enter
 
-pipeline, o = start_kamera()
+pipeline, q = start_kamera()
 while True:
-    img = tag_billede(o)
+    img = tag_billede(q)
     klodser = find_klodser(img)
     tegn(img, klodser)
     cv.imshow("Reference", img)

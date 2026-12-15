@@ -1,7 +1,7 @@
 import socket
 import cv2 as cv
 import numpy as np
-from kamera import start_kamera, tag_billede
+from camera import start_kamera, tag_billede
 from find_klods import find_klodser, find_deriction, zone_X
 from tjek import tjek_klods, farve_tjek, formafvigelse
 from robotdata import pixel_til_robot, find_drejning
