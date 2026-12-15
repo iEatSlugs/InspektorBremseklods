@@ -2,14 +2,14 @@ import socket
 import cv2 as cv
 import numpy as np
 from camera import start_kamera, tag_billede
-from find_klods import find_klodser, find_deriction, zone_X
+from find_klods import find_klodser, find_direction, zone_X
 from tjek import tjek_klods, farve_tjek, formafvigelse, max_formafvigelse
 from robotdata import pixel_til_robot, find_drejning
 from tegn import tegn
 
 ref_countur_a = np.load("ref_countur_a.npy")
-ref_deriction_a = np.load("ref_direction_a.npy")
-ref_deriction_b = np.load("ref_direction_b.npy")
+ref_direction_a = np.load("ref_direction_a.npy")
+ref_direction_b = np.load("ref_direction_b.npy")
 ref_countur_b = np.load("ref_countur_b.npy")
 M = np.load("kalibrering.npy")
 
@@ -40,19 +40,19 @@ while True:
               "B:", round(cv.matchShapes(kontur, ref_countur_b, cv.CONTOURS_MATCH_I3, 0), 3),
               "brun:", round(farve_tjek(img, kontur), 3))
         if hul is not None:
-               print("formafvigelse A:", formafvigelse(img, kontur, ref_countur_a, find_drejning(find_deriction(x, y, hul), ref_deriction_a)),
-                  "formafvigelse B:", formafvigelse(img, kontur, ref_countur_b, find_drejning(find_deriction(x, y, hul), ref_deriction_b)))
+               print("formafvigelse A:", formafvigelse(img, kontur, ref_countur_a, find_drejning(find_direction(x, y, hul), ref_direction_a)),
+                  "formafvigelse B:", formafvigelse(img, kontur, ref_countur_b, find_drejning(find_direction(x, y, hul), ref_direction_b)))
         # 1 = på vej, 2 = ok i zonen, 3 = fejl i zonen
         if x > zone_X:
             status = 1
-        elif tjek_klods(kontur, hul, ref_countur_a) and farve_tjek(img, kontur) < 0.05 and formafvigelse(img, kontur, ref_countur_a, find_drejning(find_deriction(x, y, hul), ref_deriction_a)) < max_formafvigelse:
+        elif tjek_klods(kontur, hul, ref_countur_a) and farve_tjek(img, kontur) < 0.05 and formafvigelse(img, kontur, ref_countur_a, find_drejning(find_direction(x, y, hul), ref_direction_a)) < max_formafvigelse:
             status = 2
             rx, ry = pixel_til_robot(M, x, y)
-            drejning = find_drejning(find_deriction(x, y, hul), ref_deriction_a)
-        elif tjek_klods(kontur, hul, ref_countur_b) and farve_tjek(img, kontur) < 0.05 and formafvigelse(img, kontur, ref_countur_b, find_drejning(find_deriction(x, y, hul), ref_deriction_b)) < max_formafvigelse:
+            drejning = find_drejning(find_direction(x, y, hul), ref_direction_a)
+        elif tjek_klods(kontur, hul, ref_countur_b) and farve_tjek(img, kontur) < 0.05 and formafvigelse(img, kontur, ref_countur_b, find_drejning(find_direction(x, y, hul), ref_direction_b)) < max_formafvigelse:
             status = 3
             rx, ry = pixel_til_robot(M, x, y)
-            drejning = find_drejning(find_deriction(x, y, hul), ref_deriction_b)
+            drejning = find_drejning(find_direction(x, y, hul), ref_direction_b)
         else:
             status = 4
 

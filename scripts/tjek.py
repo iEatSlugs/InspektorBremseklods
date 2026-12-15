@@ -1,7 +1,7 @@
 import cv2 as cv
 import numpy as np
 
-max_forskel = 0.05
+max_forskel = 0.08
 min_forhold = 0.96
 max_forhold = 1.05
 
