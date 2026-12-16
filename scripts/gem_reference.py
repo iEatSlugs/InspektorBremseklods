@@ -14,8 +14,8 @@ while True:
     cv.imshow("Reference", img)
     tast = cv.waitKey(1)
 
-    # enter gemmer a or b, (hvis der en klods og hul)
-    if tast == ord("a") or tast == ord("b") and len(klodser) == 1 and klodser[0][3] is not None:
+    #  gemmer a or b, (hvis der en klods og hul)
+    if (tast == ord("a") or tast == ord("b")) and len(klodser) == 1 and klodser[0][3] is not None:
       
       if tast == ord("a"):
         kontur, x, y, hul = klodser[0]

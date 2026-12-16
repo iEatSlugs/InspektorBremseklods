@@ -1,4 +1,5 @@
 import cv2 as cv
+import numpy as np
 
 BILLEDE = r"C:\Users\PC User\Pictures\testbilleder\billede_31.jpg"
 MØNSTER = (9, 6)
@@ -21,6 +22,9 @@ if fundet:
         cv.circle(img, (int(x), int(y)), 8, (0, 0, 255), 2)
         cv.putText(img, str(nr), (int(x) + 10, int(y) - 10),
                    cv.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 255), 2)
+
+    # gemmer de 6 punkter til kalibrering.py
+    np.save("pixel_punkter.npy", hjørner[VALGTE])
 
 cv.imshow("Hjørner", img)
 cv.waitKey(0)

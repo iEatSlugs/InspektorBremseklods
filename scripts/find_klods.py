@@ -36,7 +36,7 @@ def find_klodser(img):
         if min_hul < areal < max_hul:
             huller.append(find_midtpunkt(kontur))
 
-        klodser = []
+    klodser = []
     for kontur in store:
         x, y = find_midtpunkt(kontur)
         hul = None
