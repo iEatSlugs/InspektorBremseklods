@@ -43,7 +43,7 @@ while True:
         if hul is not None:
                print("formafvigelse A:", formafvigelse(img, kontur, ref_countur_a, find_drejning(find_direction(x, y, hul), ref_direction_a)),
                   "formafvigelse B:", formafvigelse(img, kontur, ref_countur_b, find_drejning(find_direction(x, y, hul), ref_direction_b)))
-        # definationerne af statemachine og relevante tjek: 1 = på vej, 2 = ok i zonen, 3 = fejl i zonen
+        # definationerne af statemachine og relevante tjek: 1 = på vej, 2 = Klods A OK, Klods B OK 4 = fejl
         if x > zone_X:
             status = 1
         elif tjek_klods(kontur, hul, ref_countur_a) and farve_tjek(img, kontur) < 0.05 and formafvigelse(img, kontur, ref_countur_a, find_drejning(find_direction(x, y, hul), ref_direction_a)) < max_formafvigelse:
